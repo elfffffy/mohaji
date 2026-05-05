@@ -1,0 +1,15 @@
+{
+  "_comment": "이 파일을 ~/.claude/settings.json (전역) 또는 <프로젝트>/.claude/settings.json 에 합쳐 넣으세요. 이미 hooks 키가 있으면 안의 배열만 합치면 됩니다.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --max-time 1 http://127.0.0.1:17428/show > NUL 2>&1"
+          }
+        ]
+      }
+    ]
+  }
+}

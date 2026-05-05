@@ -1,0 +1,38 @@
+# 의존성/빌드 산출물
+node_modules
+dist
+dist-electron
+release
+
+# 로그
+*.log
+npm-debug.log*
+
+# OS 부산물
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 환경변수
+.env
+.env.local
+.env.*.local
+
+# IDE 설정
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# TypeScript 증분 빌드 캐시
+*.tsbuildinfo
+
+# Vite 캐시
+.vite
+
+# Claude Code 개인 설정
+.claude/
+
+# Windows 예약어 가짜 항목 (`> NUL` 리다이렉션으로 git이 인지하는 환영)
+NUL
+

@@ -1,0 +1,434 @@
+{
+  "categories": [
+    {
+      "id": "ds",
+      "name": "자료구조",
+      "emoji": "🧱",
+      "items": [
+        {
+          "id": "ds-1",
+          "title": "스택 vs 큐",
+          "summary": "스택은 LIFO(후입선출), 큐는 FIFO(선입선출).",
+          "detail": "스택은 함수 호출, 괄호 매칭, DFS에 쓰이고 큐는 BFS, 작업 스케줄링, 메시지 버퍼에 쓰입니다. 양쪽 끝에서 추가/제거 가능한 덱(Deque)도 함께 알아두면 좋아요."
+        },
+        {
+          "id": "ds-2",
+          "title": "해시 테이블",
+          "summary": "키→값 매핑을 평균 O(1)에 처리하는 자료구조.",
+          "detail": "해시 함수로 키를 인덱스로 변환합니다. 충돌은 체이닝(연결리스트)이나 오픈 어드레싱(선형/이차 탐사, 이중 해싱)으로 해결. 적재율(load factor)이 높아지면 리해싱 필요."
+        },
+        {
+          "id": "ds-3",
+          "title": "이진 탐색 트리(BST)",
+          "summary": "왼쪽 자식 < 부모 < 오른쪽 자식. 평균 O(log n) 탐색/삽입/삭제.",
+          "detail": "균형이 깨지면 최악 O(n)으로 떨어집니다. 이를 막기 위해 AVL, Red-Black, B-Tree 같은 자가 균형 트리를 씁니다. 자바의 TreeMap은 Red-Black, DB 인덱스는 보통 B+Tree."
+        },
+        {
+          "id": "ds-4",
+          "title": "힙 / 우선순위 큐",
+          "summary": "최댓값(또는 최솟값)을 O(log n)에 꺼낼 수 있는 완전 이진 트리.",
+          "detail": "배열로 구현 가능. 부모 인덱스 i의 자식은 2i+1, 2i+2. 다익스트라, 작업 스케줄러, 상위 K개 추출(top-K)에 자주 사용."
+        },
+        {
+          "id": "ds-5",
+          "title": "그래프 표현",
+          "summary": "인접 행렬은 O(V²) 공간, 인접 리스트는 O(V+E) 공간.",
+          "detail": "정점이 많고 간선이 적은 희소 그래프는 인접 리스트가 유리. 두 정점 사이 간선 존재 여부를 O(1)에 알아야 한다면 인접 행렬이 유리. PS에서는 보통 인접 리스트를 기본으로 합니다."
+        },
+        {
+          "id": "ds-6",
+          "title": "유니온-파인드(Disjoint Set)",
+          "summary": "여러 집합을 합치고, 어느 집합인지 빠르게 찾는 자료구조.",
+          "detail": "경로 압축(Path Compression)과 랭크/사이즈 기반 합치기를 함께 쓰면 한 연산이 거의 O(α(n)) ≈ O(1). 크루스칼 MST, 그래프 연결 컴포넌트 판정에 사용."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "ds-q-1",
+          "question": "다음 중 LIFO 자료구조는?",
+          "choices": ["큐", "스택", "덱", "힙"],
+          "answerIndex": 1,
+          "explanation": "Last In First Out — 스택입니다. 큐는 FIFO."
+        },
+        {
+          "id": "ds-q-2",
+          "question": "해시 충돌 해결 방법이 아닌 것은?",
+          "choices": ["체이닝", "선형 탐사", "이중 해싱", "이진 탐색"],
+          "answerIndex": 3,
+          "explanation": "이진 탐색은 정렬된 배열에서 값을 찾는 알고리즘이지 해시 충돌 해결과 무관합니다."
+        },
+        {
+          "id": "ds-q-3",
+          "question": "BST의 최악 시간복잡도가 O(n)이 되는 경우는?",
+          "choices": ["균형 잡힌 트리", "한쪽으로 치우친(skewed) 트리", "완전 이진 트리", "가득 찬 이진 트리"],
+          "answerIndex": 1,
+          "explanation": "정렬된 데이터를 차례로 삽입하면 한쪽으로 치우친 트리가 되어 사실상 연결리스트가 됩니다."
+        },
+        {
+          "id": "ds-q-4",
+          "question": "최소 힙에서 루트 노드의 값은?",
+          "choices": ["임의의 값", "가장 큰 값", "가장 작은 값", "중앙값"],
+          "answerIndex": 2,
+          "explanation": "최소 힙(min-heap)의 루트는 항상 전체에서 가장 작은 값입니다."
+        },
+        {
+          "id": "ds-q-5",
+          "question": "정점 V=1000, 간선 E=2000인 희소 그래프의 표현으로 가장 효율적인 것은?",
+          "choices": ["인접 행렬", "인접 리스트", "인접 집합", "인접 큐"],
+          "answerIndex": 1,
+          "explanation": "인접 행렬은 1,000,000 칸이 필요하지만 인접 리스트는 약 V+2E ≈ 5000 단위로 충분합니다."
+        }
+      ]
+    },
+    {
+      "id": "algo",
+      "name": "알고리즘",
+      "emoji": "🧮",
+      "items": [
+        {
+          "id": "algo-1",
+          "title": "빅오 표기법",
+          "summary": "입력이 커질 때 알고리즘의 점근적 상한.",
+          "detail": "O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!). 상수항과 낮은 차수항은 무시. 평균/최선/최악을 구분해서 말할 때는 보통 최악을 의미합니다."
+        },
+        {
+          "id": "algo-2",
+          "title": "정렬 알고리즘 비교",
+          "summary": "퀵·머지·힙은 O(n log n), 버블·삽입·선택은 O(n²).",
+          "detail": "퀵정렬은 평균 O(n log n)이지만 피벗이 나쁘면 최악 O(n²). 머지정렬은 안정 정렬, 추가 메모리 O(n) 필요. 힙정렬은 in-place지만 캐시 효율이 떨어짐. 거의 정렬된 데이터엔 삽입정렬이 빠름."
+        },
+        {
+          "id": "algo-3",
+          "title": "이진 탐색",
+          "summary": "정렬된 배열에서 O(log n)에 값을 찾는다.",
+          "detail": "lower_bound / upper_bound로 변형해서 \"조건을 만족하는 가장 작은/큰 값\" 찾기에도 활용. 매개변수 탐색(parametric search)으로 최적화 문제도 풀 수 있습니다."
+        },
+        {
+          "id": "algo-4",
+          "title": "DP(동적 계획법)",
+          "summary": "겹치는 부분문제 + 최적 부분구조를 메모이제이션으로 해결.",
+          "detail": "탑다운(재귀+캐싱) vs 보텀업(반복문). 상태 정의가 핵심 — 무엇을 상태로 잡고 어떤 점화식이 나오는지. 피보나치, 배낭 문제, LIS, 편집거리가 대표 예시."
+        },
+        {
+          "id": "algo-5",
+          "title": "BFS vs DFS",
+          "summary": "BFS는 큐, DFS는 스택(또는 재귀).",
+          "detail": "최단 경로(가중치 1)를 구하려면 BFS. 모든 경로 탐색이나 백트래킹은 DFS. BFS는 메모리 더 먹고 DFS는 깊이가 깊으면 스택 오버플로 위험."
+        },
+        {
+          "id": "algo-6",
+          "title": "다익스트라",
+          "summary": "음수 가중치 없는 그래프에서 단일 출발점 최단경로. O(E log V).",
+          "detail": "우선순위 큐로 가까운 정점부터 확정. 음수 가중치가 있으면 벨만-포드(O(VE))를 써야 합니다. 모든 쌍 최단경로는 플로이드-워셜 O(V³)."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "algo-q-1",
+          "question": "다음 중 가장 빠르게 증가하는 시간복잡도는?",
+          "choices": ["O(n log n)", "O(n²)", "O(2ⁿ)", "O(n³)"],
+          "answerIndex": 2,
+          "explanation": "지수 함수는 다항식보다 항상 더 빠르게 증가합니다."
+        },
+        {
+          "id": "algo-q-2",
+          "question": "퀵정렬의 평균/최악 시간복잡도는?",
+          "choices": ["O(n log n) / O(n log n)", "O(n²) / O(n²)", "O(n log n) / O(n²)", "O(n) / O(n log n)"],
+          "answerIndex": 2,
+          "explanation": "평균 O(n log n)이지만 피벗이 항상 최소/최대로 잡히면 O(n²)."
+        },
+        {
+          "id": "algo-q-3",
+          "question": "이진 탐색을 사용할 수 있는 조건은?",
+          "choices": ["배열이 정렬되어 있을 때", "배열의 크기가 짝수일 때", "원소가 모두 양수일 때", "조건 없음"],
+          "answerIndex": 0,
+          "explanation": "이진 탐색은 단조성(정렬)이 전제입니다."
+        },
+        {
+          "id": "algo-q-4",
+          "question": "DP의 두 핵심 조건은?",
+          "choices": [
+            "최적 부분구조 + 겹치는 부분문제",
+            "재귀 + 반복문",
+            "그리디 + 분할정복",
+            "이분 탐색 + 완전 탐색"
+          ],
+          "answerIndex": 0,
+          "explanation": "이 두 조건이 만족돼야 DP로 효율적으로 풀 수 있습니다."
+        },
+        {
+          "id": "algo-q-5",
+          "question": "음의 가중치가 있는 그래프에서 단일 출발점 최단경로 알고리즘은?",
+          "choices": ["다익스트라", "프림", "벨만-포드", "크루스칼"],
+          "answerIndex": 2,
+          "explanation": "다익스트라는 음의 가중치를 처리하지 못합니다. 벨만-포드는 음수 사이클 검출도 가능."
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "name": "운영체제",
+      "emoji": "🖥️",
+      "items": [
+        {
+          "id": "os-1",
+          "title": "프로세스 vs 스레드",
+          "summary": "프로세스는 독립된 메모리 공간, 스레드는 같은 프로세스의 메모리를 공유.",
+          "detail": "스레드는 컨텍스트 스위칭이 가볍고 통신이 쉽지만 동기화 문제(데드락, 레이스 컨디션)에 취약. 프로세스 간 통신(IPC)은 파이프, 소켓, 공유메모리 등으로."
+        },
+        {
+          "id": "os-2",
+          "title": "컨텍스트 스위칭",
+          "summary": "CPU가 한 작업에서 다른 작업으로 전환하는 과정.",
+          "detail": "현재 레지스터/PC 상태를 PCB에 저장하고 다른 프로세스의 상태를 복원. 비용이 들기 때문에 스위칭이 잦으면 처리량이 떨어집니다(오버헤드)."
+        },
+        {
+          "id": "os-3",
+          "title": "데드락의 4가지 조건",
+          "summary": "상호 배제, 점유와 대기, 비선점, 순환 대기.",
+          "detail": "이 네 가지가 동시에 성립해야 데드락 발생. 하나라도 막으면 예방 가능. 회피는 은행원 알고리즘 같은 안전 상태 검사로, 탐지는 자원 할당 그래프로 합니다."
+        },
+        {
+          "id": "os-4",
+          "title": "페이지 교체 알고리즘",
+          "summary": "FIFO, LRU, LFU, Optimal — 어떤 페이지를 내보낼지.",
+          "detail": "Optimal은 미래를 알 때 이론적 최적치(비교 기준). 실제로는 LRU(최근 가장 안 쓴 페이지)가 자주 사용됩니다. FIFO는 Belady's anomaly(프레임 늘려도 페이지 폴트가 늘어나는 현상)가 있을 수 있습니다."
+        },
+        {
+          "id": "os-5",
+          "title": "동기화 도구",
+          "summary": "뮤텍스(상호배제 1개), 세마포어(카운팅), 모니터(언어 차원).",
+          "detail": "세마포어 wait/signal로 임계영역 보호. 잘못 쓰면 데드락. 자바의 synchronized, Go의 sync.Mutex, C++의 std::mutex 모두 비슷한 개념."
+        },
+        {
+          "id": "os-6",
+          "title": "스케줄링",
+          "summary": "FCFS, SJF, Round Robin, 우선순위 등.",
+          "detail": "응답 시간 / 처리량 / 공정성 사이의 트레이드오프. RR은 시분할 시스템의 대표. 짧은 작업이 우선이면 SJF가 평균 대기시간 면에서 최적이지만 \"작업 길이 예측\" 자체가 어렵습니다."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "os-q-1",
+          "question": "스레드와 프로세스의 가장 큰 차이는?",
+          "choices": [
+            "스레드가 항상 더 빠르다",
+            "프로세스는 독립 메모리, 스레드는 메모리 공유",
+            "프로세스는 1개만 만들 수 있다",
+            "스레드는 OS가 관리하지 않는다"
+          ],
+          "answerIndex": 1,
+          "explanation": "같은 프로세스의 스레드들은 힙·코드 영역을 공유합니다."
+        },
+        {
+          "id": "os-q-2",
+          "question": "데드락의 4가지 필요조건이 아닌 것은?",
+          "choices": ["상호 배제", "점유와 대기", "비선점", "양방향 통신"],
+          "answerIndex": 3,
+          "explanation": "필요조건은 상호배제·점유와대기·비선점·순환대기 입니다."
+        },
+        {
+          "id": "os-q-3",
+          "question": "최근에 가장 적게 쓴 페이지를 내보내는 교체 알고리즘은?",
+          "choices": ["FIFO", "LRU", "LFU", "Optimal"],
+          "answerIndex": 2,
+          "explanation": "LFU = Least Frequently Used. LRU는 가장 오래 안 쓴(=최근 사용 시점이 가장 오래된) 페이지."
+        },
+        {
+          "id": "os-q-4",
+          "question": "라운드 로빈 스케줄링의 가장 큰 특징은?",
+          "choices": [
+            "가장 짧은 작업부터 처리",
+            "타임 슬라이스 단위로 순환",
+            "도착 순서대로 처리",
+            "우선순위 대로만 처리"
+          ],
+          "answerIndex": 1,
+          "explanation": "고정 시간 단위(타임 퀀텀)로 돌아가며 CPU를 사용합니다."
+        },
+        {
+          "id": "os-q-5",
+          "question": "다음 중 동기화 도구가 아닌 것은?",
+          "choices": ["뮤텍스", "세마포어", "모니터", "패치"],
+          "answerIndex": 3,
+          "explanation": "패치는 보안/버그 수정용 코드 변경을 의미. 동기화와 무관."
+        }
+      ]
+    },
+    {
+      "id": "net",
+      "name": "네트워크",
+      "emoji": "🌐",
+      "items": [
+        {
+          "id": "net-1",
+          "title": "OSI 7계층",
+          "summary": "물리·데이터링크·네트워크·전송·세션·표현·응용.",
+          "detail": "TCP/IP는 4계층(링크·인터넷·전송·응용)으로 단순화. IP는 네트워크, TCP/UDP는 전송, HTTP·DNS·SMTP는 응용 계층."
+        },
+        {
+          "id": "net-2",
+          "title": "TCP vs UDP",
+          "summary": "TCP는 연결 지향·신뢰성, UDP는 비연결·빠름.",
+          "detail": "TCP는 3-way handshake, 흐름·혼잡 제어, 재전송 보장. UDP는 헤더가 작고 빠르지만 손실/순서 뒤바뀜은 앱이 처리. 화상통화·게임·DNS는 UDP, 웹·메일·파일전송은 TCP."
+        },
+        {
+          "id": "net-3",
+          "title": "TCP 3-way handshake",
+          "summary": "SYN → SYN+ACK → ACK 로 연결 수립.",
+          "detail": "클라가 SYN, 서버가 SYN+ACK, 클라가 ACK. 종료는 4-way (FIN-ACK-FIN-ACK). TIME_WAIT 상태는 잘못된 패킷이 다음 연결에 섞이지 않도록 일정 시간 대기."
+        },
+        {
+          "id": "net-4",
+          "title": "HTTP vs HTTPS",
+          "summary": "HTTPS = HTTP + TLS 암호화.",
+          "detail": "TLS handshake로 대칭키를 안전하게 교환한 뒤 그 키로 본문을 암호화. 인증서로 서버 신원을 검증. HTTP/2는 멀티플렉싱·헤더 압축, HTTP/3는 QUIC(UDP 기반) 사용."
+        },
+        {
+          "id": "net-5",
+          "title": "DNS",
+          "summary": "도메인 이름을 IP로 변환하는 분산 디렉토리.",
+          "detail": "재귀 쿼리 → 루트 → TLD → 권한 네임서버 순서. 캐싱으로 대부분 빠르게 해결. A 레코드(IPv4), AAAA(IPv6), CNAME(별칭), MX(메일), TXT(검증) 등."
+        },
+        {
+          "id": "net-6",
+          "title": "REST vs GraphQL",
+          "summary": "REST는 리소스 중심 다중 엔드포인트, GraphQL은 단일 엔드포인트 쿼리.",
+          "detail": "REST는 캐싱 친화적·표준이 단단함. GraphQL은 클라이언트가 원하는 필드만 가져올 수 있어 오버페치/언더페치 해결. 대신 캐싱과 권한 관리가 까다롭습니다."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "net-q-1",
+          "question": "TCP의 연결 수립 절차는?",
+          "choices": ["1-way", "2-way handshake", "3-way handshake", "4-way handshake"],
+          "answerIndex": 2,
+          "explanation": "SYN → SYN+ACK → ACK. 종료는 4-way handshake."
+        },
+        {
+          "id": "net-q-2",
+          "question": "다음 중 비연결 지향(connectionless) 프로토콜은?",
+          "choices": ["TCP", "UDP", "HTTP", "FTP"],
+          "answerIndex": 1,
+          "explanation": "UDP는 연결을 만들지 않고 바로 데이터그램을 보냅니다."
+        },
+        {
+          "id": "net-q-3",
+          "question": "HTTP는 OSI 몇 계층 프로토콜인가?",
+          "choices": ["전송 계층", "네트워크 계층", "응용 계층", "데이터링크 계층"],
+          "answerIndex": 2,
+          "explanation": "HTTP는 응용 계층(Layer 7)."
+        },
+        {
+          "id": "net-q-4",
+          "question": "DNS의 주요 역할은?",
+          "choices": [
+            "패킷의 안전한 전송",
+            "도메인 이름을 IP 주소로 변환",
+            "암호화된 통신",
+            "MAC 주소 관리"
+          ],
+          "answerIndex": 1,
+          "explanation": "사람이 기억하기 쉬운 이름과 기계가 쓰는 IP를 연결해주는 시스템입니다."
+        },
+        {
+          "id": "net-q-5",
+          "question": "HTTPS에서 TLS의 주요 목적이 아닌 것은?",
+          "choices": ["기밀성", "무결성", "인증", "압축"],
+          "answerIndex": 3,
+          "explanation": "TLS의 핵심 목표는 기밀성·무결성·인증. 압축은 부수적이고 BREACH 같은 취약점 때문에 거의 안 씁니다."
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "name": "데이터베이스",
+      "emoji": "🗄️",
+      "items": [
+        {
+          "id": "db-1",
+          "title": "ACID",
+          "summary": "Atomicity·Consistency·Isolation·Durability — 트랜잭션 4대 속성.",
+          "detail": "원자성(전부 또는 전무), 일관성(제약 유지), 격리성(동시 트랜잭션끼리 영향 최소), 지속성(커밋 후 시스템 장애에도 살아남음). 관계형 DB의 기본."
+        },
+        {
+          "id": "db-2",
+          "title": "정규화",
+          "summary": "중복을 줄여 이상 현상을 방지하는 설계 원칙.",
+          "detail": "1NF(원자 값) → 2NF(부분 함수 종속 제거) → 3NF(이행 함수 종속 제거) → BCNF. 너무 정규화하면 조인이 늘어 성능이 나빠질 수 있어 적절히 반정규화도 함."
+        },
+        {
+          "id": "db-3",
+          "title": "인덱스",
+          "summary": "조회 속도를 높이는 자료구조. 보통 B+Tree.",
+          "detail": "조회는 빨라지지만 쓰기는 느려지고 디스크 공간을 더 씁니다. 카디널리티(고유값 비율)가 높은 컬럼이 후보. 복합 인덱스는 왼쪽 컬럼 순서 매우 중요."
+        },
+        {
+          "id": "db-4",
+          "title": "트랜잭션 격리 수준",
+          "summary": "Read Uncommitted < Read Committed < Repeatable Read < Serializable.",
+          "detail": "낮은 수준은 동시성↑ 일관성↓. 더티 리드, 논리피터블 리드, 팬텀 리드 같은 이상이 단계별로 사라집니다. MySQL InnoDB 기본은 Repeatable Read."
+        },
+        {
+          "id": "db-5",
+          "title": "JOIN 종류",
+          "summary": "INNER, LEFT/RIGHT OUTER, FULL OUTER, CROSS.",
+          "detail": "INNER는 조건 일치만, LEFT는 왼쪽 전부 + 일치하면 합치기. 옵티마이저가 nested loop / hash join / merge join 중 최적을 고릅니다."
+        },
+        {
+          "id": "db-6",
+          "title": "SQL vs NoSQL",
+          "summary": "SQL은 정형·관계, NoSQL은 비정형·확장성.",
+          "detail": "키-값(Redis), 문서(Mongo), 컬럼(Cassandra), 그래프(Neo4j) 등 NoSQL도 종류가 많음. 트랜잭션 강하게 필요하면 SQL, 대규모 분산·유연한 스키마면 NoSQL이 유리."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "db-q-1",
+          "question": "ACID에 포함되지 않는 것은?",
+          "choices": ["원자성", "일관성", "격리성", "유연성"],
+          "answerIndex": 3,
+          "explanation": "ACID = Atomicity, Consistency, Isolation, Durability."
+        },
+        {
+          "id": "db-q-2",
+          "question": "B+Tree 인덱스가 효과적인 쿼리는?",
+          "choices": ["LIKE '%abc'", "범위 검색(BETWEEN)", "전체 테이블 스캔", "함수 적용한 컬럼 검색"],
+          "answerIndex": 1,
+          "explanation": "B+Tree는 정렬되어 있어 범위 검색에 강합니다. 좌측 와일드카드(%abc)는 인덱스를 못 탐."
+        },
+        {
+          "id": "db-q-3",
+          "question": "더티 리드(dirty read)를 막는 가장 낮은 격리 수준은?",
+          "choices": [
+            "Read Uncommitted",
+            "Read Committed",
+            "Repeatable Read",
+            "Serializable"
+          ],
+          "answerIndex": 1,
+          "explanation": "Read Committed부터 더티 리드가 사라집니다."
+        },
+        {
+          "id": "db-q-4",
+          "question": "왼쪽 테이블의 모든 행을 보여주는 JOIN은?",
+          "choices": ["INNER JOIN", "LEFT OUTER JOIN", "RIGHT OUTER JOIN", "CROSS JOIN"],
+          "answerIndex": 1,
+          "explanation": "LEFT OUTER JOIN은 매칭 안 되는 오른쪽 컬럼을 NULL로 채우고 왼쪽은 모두 보존."
+        },
+        {
+          "id": "db-q-5",
+          "question": "정규화의 주된 목적은?",
+          "choices": [
+            "조회 속도 향상",
+            "중복과 이상 현상(anomaly) 방지",
+            "디스크 사용량 증가",
+            "트랜잭션 동시성 향상"
+          ],
+          "answerIndex": 1,
+          "explanation": "정규화의 핵심 목적은 데이터 중복 제거와 이상 현상 방지입니다."
+        }
+      ]
+    }
+  ]
+}
